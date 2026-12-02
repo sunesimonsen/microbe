@@ -240,9 +240,11 @@ var DialogPage = NewPage(
     </button>
     <dialog id="example-search-dialog" class="search" closedby="any">
       <header>
-        <p><label for="example-search-dialog-input">Search</label></p>
+        <p>
+          <label for="example-search-dialog-input">Search</label>
+          <button rel="prev" aria-label="Close" commandfor="example-search-dialog" command="close" tabindex="1"></button>
+        </p>
         <input type="search" id="example-search-dialog-input" autofocus Placeholder="Search and you shall find" autocomplete="off">
-        <button rel="prev" aria-label="Close" commandfor="example-search-dialog" command="close" tabindex="1"></button>
       </header>
       <section>
         <p>

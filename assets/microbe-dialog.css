@@ -65,7 +65,6 @@
     padding: 0;
     width: var(--scale-13);
     height: fit-content;
-    --close-button-size: calc(var(--line-height) * 1em);
     max-width: calc(100dvw - 2 * var(--scale-3));
     max-height: calc(100dvh - 2 * var(--scale-3));
     overflow: hidden;
@@ -123,30 +122,28 @@
       flex-grow: 1;
     }
 
-    &>header>button[command=close],
-    &>header>button[rel=prev] {
-      position: absolute;
-      inset-block-start: var(--scale-5);
-      inset-inline-end: calc(var(--scale-6) - (var(--close-button-size) - 1em) / 2);
+    &>header button[command=close],
+    &>header button[rel=prev] {
       border: none;
       border-radius: 50%;
-      display: block;
-      height: var(--close-button-size);
-      width: var(--close-button-size);
+      display: inline-flex;
+      align-items: center;
+      justify-items: center;
       background-color: hsl(var(--neutral-hue) var(--neutral-saturation) var(--lightness-0));
       cursor: pointer;
       box-sizing: border-box;
+      padding: var(--scale-3);
+      margin-inline-end: calc(-1 * var(--scale-3));
+      vertical-align: middle;
+      float: inline-end;
 
       &::after {
         content: "";
         background-color: hsl(var(--accent-hue) var(--accent-saturation) var(--lightness-9));
-        mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg>');
+        mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="0.85em" height="0.85em" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg>');
         background-position: center center;
         background-repeat: no-repeat;
-        position: absolute;
-        display: block;
-        inset-inline-start: calc(var(--close-button-size)/2 - 1em/2);
-        inset-block-start: calc(var(--close-button-size)/2 - 1em/2);
+        display: inline-block;
         height: 1em;
         width: 1em;
       }

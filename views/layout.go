@@ -63,7 +63,10 @@ func header() Node {
 			Class("search"),
 			Attr("closedby", "any"),
 			Header(
-				P(Label(For("search-input"), Text("Search"))),
+				P(
+					Label(For("search-input"), Text("Search")),
+					Button(Rel("prev"), Aria("label", "Close"), Attr("commandfor", "search-dialog"), Attr("command", "close"), TabIndex("1")),
+				),
 				Input(
 					ID("search-input"),
 					Type("search"),
@@ -76,7 +79,6 @@ func header() Node {
 					Attr("hx-trigger", "input changed delay:500ms, keyup[key=='Enter'], intersect once"),
 					Attr("hx-target", "#search-results"),
 				),
-				Button(Rel("prev"), Aria("label", "Close"), Attr("commandfor", "search-dialog"), Attr("command", "close"), TabIndex("1")),
 			),
 			Section(
 				ID("search-results"),
