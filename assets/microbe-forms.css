@@ -36,7 +36,7 @@
       border-radius: var(--scale-3);
       border: var(--border-width) solid hsl(var(--neutral-hue) var(--neutral-saturation) var(--lightness-4));
       outline: var(--focus-outline-width) solid transparent;
-      background: hsl(var(--neutral-hue) var(--neutral-saturation) var(--background-lightness) / 0.4);
+      background: hsl(var(--neutral-hue) var(--neutral-saturation) var(--background-lightness) / 0.8);
       color: hsl(var(--neutral-hue) var(--neutral-saturation) var(--foreground-lightness));
 
       &:hover {
